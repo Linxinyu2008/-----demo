@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_reference.schema.json",
+  "title": "EvidenceReference",
+  "type": "object",
+  "required": ["evidence_id", "source_id", "data_version_id", "tool_run_id", "validation_status"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "source_id": {"type": "string"},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "data_version_id": {"type": "string"},
+    "tool_run_id": {"type": "string"},
+    "method_id": {"type": ["string", "null"]},
+    "metric_definition_id": {"type": ["string", "null"]},
+    "filters": {"type": "array", "items": {"type": "string"}},
+    "value_path": {"type": "string"},
+    "validation_status": {"enum": ["pending", "validated", "failed", "invalidated"]}
+  },
+  "additionalProperties": false
+}

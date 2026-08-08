@@ -1,0 +1,115 @@
+catalog_version: 0.1.0
+status: draft
+methods:
+  - method_id: welch_t_test
+    display_name: Welch two-sample t-test
+    family: group_comparison
+    estimand: population_mean_difference
+    implementation_status: planned
+    supported_design:
+      outcome_types: [continuous]
+      group_count: 2
+      dependency: independent
+    required_information:
+      - outcome_variable
+      - group_variable
+      - group_levels
+      - analysis_unit
+    required_assumptions:
+      - independent_observations
+      - mean_is_scientifically_relevant
+    does_not_require:
+      - equal_group_variances
+    required_reporting:
+      - group_sample_sizes
+      - group_means
+      - group_standard_deviations
+      - mean_difference
+      - confidence_interval
+      - t_statistic
+      - degrees_of_freedom
+      - p_value
+      - standardized_effect_size
+    common_misinterpretations:
+      - statistical_significance_is_not_practical_importance
+      - observational_difference_is_not_causality
+
+  - method_id: paired_t_test
+    display_name: Paired-samples t-test
+    family: paired_comparison
+    estimand: population_mean_of_pairwise_differences
+    implementation_status: planned
+    supported_design:
+      outcome_types: [continuous]
+      group_count: 2
+      dependency: paired
+    required_information:
+      - outcome_variable
+      - condition_variable
+      - pair_identifier
+      - analysis_unit
+    required_assumptions:
+      - pairs_are_correctly_matched
+      - independent_pairs
+      - pairwise_difference_mean_is_relevant
+    required_reporting:
+      - complete_pair_count
+      - condition_descriptives
+      - mean_pairwise_difference
+      - confidence_interval
+      - t_statistic
+      - degrees_of_freedom
+      - p_value
+      - paired_effect_size
+
+  - method_id: mann_whitney_u
+    display_name: Mann-Whitney U test
+    family: group_comparison
+    estimand: probabilistic_ordering_under_general_alternative
+    implementation_status: planned
+    supported_design:
+      outcome_types: [ordinal, continuous]
+      group_count: 2
+      dependency: independent
+    required_information:
+      - outcome_variable
+      - group_variable
+      - group_levels
+      - analysis_unit
+    required_assumptions:
+      - independent_observations
+      - outcome_is_at_least_ordinal
+    required_reporting:
+      - group_sample_sizes
+      - group_distribution_summaries
+      - u_statistic
+      - p_value
+      - rank_based_effect_size
+    common_misinterpretations:
+      - not_automatically_a_test_of_medians
+
+  - method_id: wilcoxon_signed_rank
+    display_name: Wilcoxon signed-rank test
+    family: paired_comparison
+    estimand: distribution_of_pairwise_differences
+    implementation_status: planned
+    supported_design:
+      outcome_types: [ordinal, continuous]
+      group_count: 2
+      dependency: paired
+    required_information:
+      - outcome_variable
+      - condition_variable
+      - pair_identifier
+      - analysis_unit
+    required_assumptions:
+      - pairs_are_correctly_matched
+      - independent_pairs
+      - symmetric_difference_distribution_for_location_interpretation
+    required_reporting:
+      - complete_pair_count
+      - zero_difference_handling
+      - signed_rank_statistic
+      - p_value
+      - rank_based_effect_size
+

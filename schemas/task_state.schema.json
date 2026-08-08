@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_state.schema.json",
+  "title": "TaskState",
+  "type": "object",
+  "required": ["task_id", "status", "objective", "created_at", "updated_at"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "received", "data_inspection", "problem_formulation", "needs_user_input",
+        "planning", "method_selection", "execution", "diagnostics", "validation",
+        "reporting", "completed", "partially_completed", "blocked", "failed", "cancelled"
+      ]
+    },
+    "objective": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "data_sources": {"type": "array", "items": {"type": "object"}},
+    "confirmed_decisions": {"type": "array", "items": {"type": "object"}},
+    "pending_questions": {"type": "array", "items": {"type": "object"}},
+    "active_results": {"type": "array", "items": {"type": "object"}},
+    "invalidated_results": {"type": "array", "items": {"type": "object"}},
+    "events": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}
+

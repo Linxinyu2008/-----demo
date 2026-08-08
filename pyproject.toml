@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27", "editables>=0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "data-analyst-agent"
+version = "0.1.0"
+description = "Local, evidence-first statistical analysis agent for professional analysts."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "duckdb>=1.0,<2",
+  "fastapi>=0.110,<1",
+  "httpx>=0.27,<1",
+  "openai>=1.60,<3",
+  "openpyxl>=3.1,<4",
+  "pandas>=2.2,<4",
+  "plotly>=5.20,<7",
+  "pyarrow>=15,<30",
+  "pydantic>=2.8,<3",
+  "pydantic-settings>=2.4,<3",
+  "python-multipart>=0.0.9,<1",
+  "PyYAML>=6.0,<7",
+  "scipy>=1.12,<2",
+  "statsmodels>=0.14,<1",
+  "streamlit>=1.35,<2",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "pytest-cov>=5,<8",
+  "ruff>=0.7,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/data_analyst_agent"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

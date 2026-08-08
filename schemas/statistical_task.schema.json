@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "statistical_task.schema.json",
+  "title": "StatisticalTask",
+  "type": "object",
+  "required": ["statistical_task_id", "analysis_goal", "estimand", "outcome", "design"],
+  "properties": {
+    "statistical_task_id": {"type": "string"},
+    "analysis_goal": {"enum": ["description", "group_comparison", "association", "explanatory_model", "prediction", "causal_question"]},
+    "estimand": {"type": "string"},
+    "outcome": {
+      "type": "object",
+      "required": ["name", "scale"],
+      "properties": {
+        "name": {"type": "string"},
+        "scale": {"enum": ["continuous", "ordinal", "binary", "nominal", "count", "time_to_event"]},
+        "unit": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "group_or_exposure": {"type": ["object", "null"]},
+    "design": {
+      "type": "object",
+      "required": ["analysis_unit", "dependency"],
+      "properties": {
+        "analysis_unit": {"type": "string"},
+        "dependency": {"enum": ["independent", "paired", "repeated", "clustered", "unknown"]},
+        "weighted_sample": {"type": "boolean", "default": false},
+        "time_dependent": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    },
+    "causal_claim_requested": {"type": "boolean", "default": false},
+    "missing_information": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
+

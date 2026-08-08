@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "method_result.schema.json",
+  "title": "MethodResult",
+  "type": "object",
+  "required": ["result_id", "method_id", "status", "data_version_id", "evidence_ids"],
+  "properties": {
+    "result_id": {"type": "string"},
+    "method_id": {"type": "string"},
+    "status": {"enum": ["candidate", "validated", "invalidated", "failed"]},
+    "data_version_id": {"type": "string"},
+    "sample": {"type": "object"},
+    "estimates": {"type": "object"},
+    "effect_sizes": {"type": "object"},
+    "confidence_intervals": {"type": "object"},
+    "tests": {"type": "object"},
+    "diagnostics": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
+

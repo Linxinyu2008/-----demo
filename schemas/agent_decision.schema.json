@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent_decision.schema.json",
+  "title": "AgentDecision",
+  "type": "object",
+  "required": ["current_state", "next_action", "reason_code", "requires_user_confirmation"],
+  "properties": {
+    "current_state": {"type": "string"},
+    "current_goal": {"type": "string"},
+    "next_action": {
+      "enum": [
+        "inspect_data", "define_metric", "build_statistical_task", "list_candidate_methods",
+        "request_user_confirmation", "execute_sql", "run_registered_method", "run_diagnostic",
+        "run_sensitivity_analysis", "validate_result", "create_chart", "generate_report",
+        "mark_completed", "mark_partially_completed", "mark_blocked", "mark_failed"
+      ]
+    },
+    "action_input": {"type": "object"},
+    "reason_code": {"type": "string"},
+    "requires_user_confirmation": {"type": "boolean"},
+    "expected_state_after_action": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
+
